@@ -1,0 +1,15 @@
+---
+output: github_document
+---
+
+# extremaR
+
+Tools for detecting peaks and troughs in 1D datasets with optional smoothing and filtering.
+
+```{r example, echo=TRUE}
+library(extremaR)
+x <- seq(0, 2*pi, length=1000)
+y <- sin(2*x) + rnorm(1000, 0, 0.05)
+extrema <- find_extrema(y, x, smooth_window=11, min_prominence=0.2)
+plot_extrema(y, extrema, x)
+```
